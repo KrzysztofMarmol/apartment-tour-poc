@@ -57,7 +57,7 @@ GitHub Pages serves this demo. **For real listings use Cloudflare Pages**: GitHu
 | | State |
 |---|---|
 | Walk, dollhouse and plan; labels, notes, minimap; PL/EN; link and iframe | Works. Tested in Chromium and, with iPhone dimensions, in WebKit |
-| Import of a real LiDAR scan | Works on the one public export we found (Wes Bos's office) and on generated multi-room exports |
+| Import of a real LiDAR scan | Works: a living room scanned with an iPhone 17 Pro (kept private) and Wes Bos's office. Several connected rooms tested on generated exports only |
 | Photo layer | Works. Demo made from 311 real photos. Its input from the iPhone app is tested with a generated export only |
 | Agent-rebuilt room → GLB → tour | Works with Wes Bos's office (not published here: its assets are not licensed for that) |
 | Your own flat, scanned with an iPhone 17 Pro | **Not done yet.** First real end-to-end run |

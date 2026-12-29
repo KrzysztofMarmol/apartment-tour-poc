@@ -63,6 +63,7 @@ class DatasetTests(unittest.TestCase):
             (export / 'mesh').mkdir()
             header = b'ply\nformat binary_little_endian 1.0\nelement vertex 1\nproperty float x\nproperty float y\nproperty float z\nproperty uchar inroom\nelement face 0\nproperty list uchar int vertex_indices\nend_header\n'
             (export / 'mesh/room-0.ply').write_bytes(header + struct.pack('<fffB', 1, 0.5, -2, 1))
+            (export / 'mesh/room-0-colors.bin').write_bytes(bytes((10, 20, 30)))
 
             (temp / 'work').mkdir()
             rooms, _ = load_export(export, temp / 'work')
@@ -88,7 +89,8 @@ class DatasetTests(unittest.TestCase):
                     if a[2] > 0.3:
                         self.assertAlmostEqual(a[0], b[0], delta=0.2)
                         self.assertAlmostEqual(a[1], b[1], delta=0.2)
-            point = struct.unpack_from('<3d', (sparse / 'points3D.bin').read_bytes(), 16)
+            *point, red, green, blue = struct.unpack_from('<3d3B', (sparse / 'points3D.bin').read_bytes(), 16)
+            self.assertEqual((red, green, blue), (10, 20, 30))
             for got, want in zip(point, apply(to_tour, [1, 0.5, -2])):
                 self.assertAlmostEqual(got, want, places=3)
 
