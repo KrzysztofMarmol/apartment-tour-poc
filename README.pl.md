@@ -57,10 +57,10 @@ To demo stoi na GitHub Pages. **Prawdziwe ogłoszenia publikuj na Cloudflare Pag
 | | Stan |
 |---|---|
 | Spacer, makieta i rzut; etykiety, notatki, minimapa; PL/EN; link i iframe | Działa. Sprawdzone w Chromium oraz w WebKicie z wymiarami iPhone'a |
-| Import prawdziwego skanu LiDAR | Działa na jedynym publicznym eksporcie, jaki znaleźliśmy (biuro Wesa Bosa), i na wygenerowanych eksportach z wieloma pokojami |
-| Warstwa ze zdjęć | Działa. Demo powstało z 311 prawdziwych zdjęć. Wejście z aplikacji na iPhone'a sprawdzone tylko na wygenerowanym eksporcie |
+| Import prawdziwego skanu LiDAR | Działa: salon zeskanowany iPhone'em 17 Pro (niepubliczny) i biuro Wesa Bosa. Kilka połączonych pokoi sprawdzone tylko na wygenerowanych eksportach |
+| Warstwa ze zdjęć | Działa. Demo powstało z 311 prawdziwych zdjęć. Cały proces przeszedł też prawdziwy skan salonu z iPhone'a 17 Pro (niepubliczny): meble są ostre, na białych ścianach widać lekkie smugi |
 | Pokój odtworzony przez agenta → GLB → spacer | Działa z biurem Wesa Bosa (nie publikujemy go, licencja zasobów na to nie pozwala) |
-| Własne mieszkanie zeskanowane iPhone'em 17 Pro | **Jeszcze niezrobione.** Pierwszy prawdziwy przebieg od początku do końca |
+| Całe mieszkanie, kilka pokoi w jednym prawdziwym skanie | **Jeszcze niezrobione.** Na razie jeden prawdziwy pokój |
 | Płynność na prawdziwym iPhonie | **Jeszcze niezmierzona** |
 | Spacer ze zwykłego filmu, bez LiDAR-u | Niezbudowane |
 | Jakość Matterporta, integracje z portalami, konta, Android | Poza zakresem |

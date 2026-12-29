@@ -17,9 +17,10 @@
 1. **Scan a room** → wpisz nazwę (`Salon`, `Kuchnia`, `Sypialnia`, `Łazienka`, `Przedpokój`). Nazwa trafi na publiczną stronę, więc nie wpisuj imion.
 2. Idź powoli wzdłuż ścian, z telefonem skierowanym **do środka** pokoju. Czerwone miejsca wymagają zdjęć, zielone są gotowe.
 3. Zrób drugie okrążenie niżej, na wysokości pasa. Podejdź do okien, blatów i luster.
-4. Nie obracaj się w miejscu i nie machaj telefonem. Rozmyte zdjęcia zostaną odrzucone.
-5. **Finish room**, przejdź do następnego pokoju i skanuj dalej **w tej samej sesji**. Wtedy pokoje same ułożą się względem siebie.
-6. Po czterech pokojach aplikacja zaczyna nową sesję. Połącz ją z poprzednią przez **Connect to another room** (wskazujesz wspólne drzwi). Pokoje bez połączenia importer pominie i wypisze.
+4. Przejdź też środkiem pokoju i zatrzymaj się w każdym miejscu, z którego ktoś ma oglądać. Fotografując ścianę lub sufit, trzymaj w kadrze mebel, drzwi albo okno.
+5. Nie obracaj się w miejscu i nie machaj telefonem. Rozmyte zdjęcia zostaną odrzucone.
+6. **Finish room**, przejdź do następnego pokoju i skanuj dalej **w tej samej sesji**. Wtedy pokoje same ułożą się względem siebie.
+7. Po czterech pokojach aplikacja zaczyna nową sesję. Połącz ją z poprzednią przez **Connect to another room** (wskazujesz wspólne drzwi). Pokoje bez połączenia importer pominie i wypisze.
 
 ### Eksport
 
@@ -47,9 +48,10 @@ Eksport zawiera zdjęcia wnętrza, mapę pomieszczeń i dane urządzenia. Trzyma
 1. **Scan a room**, then name it (`Living room`, `Kitchen`…). The name is published, so leave people's names out.
 2. Walk slowly along the walls with the phone facing **into** the room. Red areas still need photos; green ones are done.
 3. Do a second lap at waist height, and get close to windows, worktops and mirrors.
-4. Do not spin on the spot. Blurry photos get rejected.
-5. **Finish room**, then carry on to the next room **in the same session**, so the rooms line up by themselves.
-6. After four rooms the app starts a new session. Join it with **Connect to another room**. The importer skips rooms that are not connected, and lists them.
+4. Walk through the middle too, and stop wherever a visitor might stand. When you point at a wall or the ceiling, keep some furniture, a door or a window in the frame.
+5. Do not spin on the spot. Blurry photos get rejected.
+6. **Finish room**, then carry on to the next room **in the same session**, so the rooms line up by themselves.
+7. After four rooms the app starts a new session. Join it with **Connect to another room**. The importer skips rooms that are not connected, and lists them.
 
 **Export:** open a room → **Share room**, or on the house screen → **Share whole house**. AirDrop the ZIP and import it as shown above, without unpacking.
 

@@ -8,7 +8,7 @@ It runs on your computer. Nothing is uploaded, and it costs nothing.
 
 [Brush 0.3.0](https://github.com/ArthurBrussee/brush/releases/tag/v0.3.0) (Apache-2.0) runs on any recent GPU: Apple Silicon, NVIDIA, AMD or Intel. Unpack it into `~/.cache/apartment-tour/brush/`, or set `BRUSH=/path/to/brush_app`.
 
-Install [uv](https://docs.astral.sh/uv/) too. It runs [`refine_poses.py`](../scripts/refine_poses.py), which corrects the phone's position for each photo with [COLMAP](https://colmap.github.io/). In our first iPhone 17 Pro scan the photos disagreed by 3.2 pixels as recorded and by 1.0 after the correction. It takes 8 to 10 minutes on a laptop CPU and makes the picture visibly sharper.
+Install [uv](https://docs.astral.sh/uv/) too. It runs [`refine_poses.py`](../scripts/refine_poses.py), which corrects the phone's position for each photo with [COLMAP](https://colmap.github.io/) and evens out the exposure. In our first iPhone 17 Pro scan the photos disagreed by 3.2 pixels as recorded and by 1.0 after the correction. It takes 8 to 10 minutes on a laptop CPU and makes the picture visibly sharper.
 
 ## Each flat
 
@@ -21,7 +21,7 @@ npm run shots -- dluga-5
 
 The script writes `public/tours/dluga-5/splat.spz` and links it in `tour.json`. Both scripts use the same coordinates, so the photos land on the measured walls without manual alignment.
 
-Progress is printed every 10%. On our laptop with integrated Intel Arc graphics, 311 photos took 39 minutes for 12,000 steps, so expect about 50 for the default 15,000. A dedicated GPU or Apple Silicon Max is likely faster; we have not measured one.
+Progress is printed every 10%. On our laptop with integrated Intel Arc graphics, 311 photos took 39 minutes for 12,000 steps, so expect about 50 for the default 15,000. Our 274-photo iPhone scan took 45. A dedicated GPU or Apple Silicon Max is likely faster; we have not measured one.
 
 | Option | Default | Use it to |
 |---|---|---|
@@ -40,7 +40,7 @@ Keep the `.spz` under **25 MiB**, the per-file limit on Cloudflare Pages. The sc
 ## What to expect
 
 - **Good where the phone has been.** Places no photo shows are blurred or empty. Walk through every spot a visitor might stand in.
-- **Weak spots:** mirrors, glass, shiny worktops, plain white walls, and anything that moved during the scan.
+- **Weak spots:** mirrors, glass, net curtains, lamps, plain white walls and ceilings, and anything that moved during the scan. Grey streaks on white walls come from the phone changing exposure; scan in even daylight, and keep a door, window or piece of furniture in the frame.
 - **Dollhouse and plan show the model**, because photographs have a ceiling on.
 - **Phones:** aim for a million splats or fewer. The photo renderer adds about 1 MB of code, loaded only by tours that have a photo layer.
 

@@ -1,15 +1,18 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["pycolmap==4.2.1", "numpy"]
+# dependencies = ["pycolmap==4.2.1", "numpy", "pillow"]
 # ///
-"""Sharpen a dataset from scan_to_splat.py: correct the phone's camera poses with the photos themselves.
+"""Sharpen a dataset from scan_to_splat.py: correct camera poses and exposure with the photos themselves.
 
 usage: uv run scripts/refine_poses.py <dataset folder>
 
 ARKit tracks live and is a centimetre or so off, which blurs the splat. This finds the same details in
 neighbouring photos (SIFT) and adjusts the poses until they agree. The phone's own positions stay in as a
 prior, so the result keeps its scale and still fits the measured walls. COLMAP does the work, on the CPU.
+
+The phone also changes exposure from photo to photo, which leaves grey clouds on plain walls. The same
+shared details show how bright each photo is compared with the others, so every photo is evened out.
 Rewrites images.bin and points3D.bin in sparse/0; the originals are kept in the folder refine/ next to the dataset.
 """
 import os
@@ -21,6 +24,7 @@ import sys
 import time
 
 import numpy as np
+from PIL import Image
 import pycolmap
 
 PRIOR = 0.02  # metres: how far the phone's position may plausibly be off
@@ -114,6 +118,43 @@ def adjust(model, dataset, work):
     return model, first, last
 
 
+def even_exposure(model, originals, out):
+    """Give every photo the brightness and tint that make shared details look alike (log space, robust fit)."""
+    images, rows = sorted(model.images.values(), key=lambda i: i.name), []
+    for n, i in enumerate(images):
+        small = np.asarray(Image.open(originals / i.name).convert('RGB').reduce(8), float)
+        for p in i.points2D:
+            x, y = int(p.xy[0] / 8), int(p.xy[1] / 8)
+            if p.has_point3D() and y < small.shape[0] and x < small.shape[1]:
+                rows.append((n, p.point3D_id, *small[y, x]))
+    rows = np.array(rows)
+    rows = rows[((rows[:, 2:] > 12) & (rows[:, 2:] < 243)).all(1)]  # clipped pixels say nothing about brightness
+    photo, (_, point), value = rows[:, 0].astype(int), np.unique(rows[:, 1], return_inverse=True), np.log(rows[:, 2:] / 255)
+    count, gain, weight = np.bincount(photo, minlength=len(images)), np.zeros((len(images), 3)), np.ones(len(rows))
+    total = lambda key, w, size: np.stack([np.bincount(key, w * v, size) for v in rest.T], 1) / np.maximum(np.bincount(key, w, size), 1e-9)[:, None]
+    for _ in range(80):
+        rest = value - gain[photo]
+        rest = value - total(point, weight, point.max() + 1)[point]
+        weight = 1 / np.maximum(np.abs(rest - gain[photo]).mean(1), 0.03)
+        gain = total(photo, weight, len(images))
+        gain -= np.median(gain, 0)
+    known = np.flatnonzero(count >= 40)
+    grey = gain.mean(1, keepdims=True)
+    # Phones brighten parts of a photo separately, so one value per photo overshoots; apply most of it.
+    gain = 0.7 * (np.clip(grey, -0.5, 0.5) + np.clip(gain - grey, -0.08, 0.08))
+    for n, i in enumerate(images):
+        if count[n] < 40:  # a plain wall: borrow from the photos taken just before and after
+            near = known[np.argsort(np.abs(known - n))[:2]]
+            gain[n] = gain[near].mean(0)
+        look = np.arange(256)[:, None] * np.exp(-gain[n])
+        table = np.clip(np.where(look > 235, 235 + 20 * np.tanh((look - 235) / 20), look), 0, 255).round().astype(np.uint8)
+        pixels = np.asarray(Image.open(originals / i.name).convert('RGB'))
+        Image.fromarray(np.stack([table[:, c][pixels[..., c]] for c in range(3)], -1)).save(out / i.name, quality=95)
+        data = (out / i.name).read_bytes()
+        (out / i.name).write_bytes(data.ljust(1 << 17, b'\0'))  # see scan_to_splat.py: Brush fails on tiny files
+    say(f'exposure evened out: typical change {100 * (np.exp(np.abs(gain).mean()) - 1):.0f}%, {len(images) - len(known)} plain photos estimated from neighbours')
+
+
 def main():
     dataset = Path(sys.argv[1])
     work, sparse = dataset.with_name('refine'), dataset / 'sparse/0'  # outside: Brush trains on any COLMAP model it finds in the dataset
@@ -124,6 +165,8 @@ def main():
             shutil.copy(work / name, sparse)
         else:
             shutil.copy(sparse / name, work)
+    if not (work / 'images').exists():
+        shutil.copytree(dataset / 'images', work / 'images')
     before = pycolmap.Reconstruction(sparse)
     if not (work / 'matches.db').exists():
         match(dataset, work, before)
@@ -145,6 +188,7 @@ def main():
         sys.exit('No reliable improvement: keeping the poses from the phone.')
     (sparse / 'images.bin').write_bytes(struct.pack('<Q', len(rows)) + b''.join(rows))
     # Start from the shared details, which sit exactly where the photos say, plus the LiDAR points for plain surfaces.
+    even_exposure(after, work / 'images', dataset / 'images')
     after.extract_colors_for_all_images(dataset / 'images')
     lidar = (work / 'points3D.bin').read_bytes()
     size, count = struct.calcsize('<Q3d3BdQ'), struct.unpack_from('<Q', lidar)[0]
