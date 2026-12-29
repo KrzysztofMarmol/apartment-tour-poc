@@ -19,7 +19,7 @@ npm run shots -- dluga-5
 
 The script writes `public/tours/dluga-5/splat.spz` and links it in `tour.json`. Both scripts use the same coordinates, so the photos land on the measured walls without manual alignment.
 
-Progress is printed every 10%.
+Progress is printed every 10%. On our laptop with integrated Intel Arc graphics, 311 photos took 39 minutes for 12,000 steps, so expect about 50 for the default 15,000. A dedicated GPU or Apple Silicon Max is likely faster; we have not measured one.
 
 | Option | Default | Use it to |
 |---|---|---|

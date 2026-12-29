@@ -2,6 +2,7 @@
 """Builds the public photo demo (public/tours/foto-salon) from real photographs of a real living room.
 
 usage: make_photo_sample.py <folder with images/ and sparse/0/> [scan_to_splat options]
+The published version stopped at step 12,000 of 15,000.
 
 Source: Mip-NeRF 360, scene "room" (Barron et al.), CC BY 4.0 as stated on https://smerf-3d.github.io/#data.
 COLMAP version: https://huggingface.co/datasets/nvs-bench/mipnerf360/tree/main/room (330 MB, not kept in this repository).

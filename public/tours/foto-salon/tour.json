@@ -1,0 +1,42 @@
+{
+  "format": "apartment-tour/1",
+  "id": "foto-salon",
+  "title": {
+    "pl": "Salon ze zdjęć",
+    "en": "Living room from photos"
+  },
+  "subtitle": {
+    "pl": "Przykład z 311 prawdziwych zdjęć",
+    "en": "Sample made from 311 real photos"
+  },
+  "measured": false,
+  "credit": {
+    "text": "Mip-NeRF 360 “room”, Barron et al., CC BY 4.0, converted to a Gaussian splat",
+    "url": "https://jonbarron.info/mipnerf360/"
+  },
+  "rooms": [
+    {
+      "id": "salon",
+      "label": {
+        "pl": "Salon",
+        "en": "Living room"
+      },
+      "scan": "rooms/salon.json",
+      "placement": {
+        "x": 0,
+        "z": 0,
+        "rotY": 0
+      },
+      "floor": "oak",
+      "wall": "#e6dcc6",
+      "view": {
+        "x": 2.0,
+        "z": 0.2,
+        "yaw": 80
+      }
+    }
+  ],
+  "splat": {
+    "file": "splat.spz"
+  }
+}

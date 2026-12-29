@@ -25,8 +25,9 @@ const checks = {
     await ready(page);
     const a = await pose(page);
     await page.locator('#scene').focus();
-    await page.keyboard.down('KeyS'); await page.keyboard.down('KeyD'); await page.waitForTimeout(700); await page.keyboard.up('KeyD'); await page.keyboard.up('KeyS');
-    assert.ok(moved(a, await pose(page)) > 0.2, 'keyboard moves the visitor');
+    await page.keyboard.down('KeyS'); await page.keyboard.down('KeyD'); // until it moves: a busy machine renders slowly
+    await page.waitForFunction((a) => { const p = window.tour.pose(); return Math.hypot(p.x - a.x, p.z - a.z) > 0.2; }, a, { timeout: 15000 });
+    await page.keyboard.up('KeyD'); await page.keyboard.up('KeyS');
     await page.mouse.move(700, 350); await page.mouse.down(); await page.mouse.move(500, 330, { steps: 5 }); await page.mouse.up();
     assert.notEqual((await pose(page)).yaw, a.yaw, 'dragging looks around');
     await page.locator('.chips').getByRole('button', { name: 'Łazienka' }).click();
