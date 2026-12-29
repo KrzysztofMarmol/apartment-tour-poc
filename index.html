@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wirtualny spacer po mieszkaniu</title>
+    <meta name="description" content="Przejdź się po mieszkaniu w przeglądarce, bez instalacji. Walk through the apartment in your browser." />
+    <meta name="theme-color" content="#16211d" />
+    <meta property="og:title" content="Wirtualny spacer po mieszkaniu" />
+    <meta property="og:description" content="Przejdź się po mieszkaniu w przeglądarce, bez instalacji." />
+    <meta property="og:type" content="website" />
+    <!--site-url-->
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" tabindex="0" aria-label="3D"></canvas>
+      <div id="overlay"></div>
+      <div id="poster">
+        <img alt="" fetchpriority="high" />
+        <button id="start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg><span></span></button>
+        <p id="loading" role="status"></p>
+      </div>
+      <noscript><p class="notice">Spacer wymaga JavaScriptu. This tour needs JavaScript.</p></noscript>
+    </main>
+    <script>
+      // Before anything else loads: the still image of the requested tour.
+      (function () {
+        var id = new URLSearchParams(location.search).get('tour') || 'demo';
+        var img = document.querySelector('#poster img');
+        img.onerror = function () { img.remove(); };
+        if (/^[a-z0-9][a-z0-9-]*$/.test(id)) img.src = 'tours/' + id + '/poster.webp';
+      })();
+    </script>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

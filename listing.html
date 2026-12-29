@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Przykładowe ogłoszenie ze spacerem 3D</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/listing.css" />
+  </head>
+  <body>
+    <p class="sample">Przykład osadzenia. Mieszkanie i oferta są fikcyjne.</p>
+    <main>
+      <header>
+        <h1>Dwa pokoje z balkonem od południa</h1>
+        <p>Mieszkanie pokazowe, ok. 60 m², kuchnia otwarta na salon</p>
+      </header>
+
+      <!-- START: this is all a listing page needs -->
+      <iframe
+        src="./index.html?tour=demo&amp;lang=pl&amp;embed=1"
+        title="Wirtualny spacer: mieszkanie pokazowe"
+        loading="lazy"
+        allow="fullscreen; clipboard-write"
+        style="width: 100%; height: min(75vh, 640px); border: 0"
+      ></iframe>
+      <!-- END -->
+
+      <div class="columns">
+        <section>
+          <h2>Opis</h2>
+          <p>Salon z wyjściem na balkon łączy się szerokim przejściem z kuchnią. Sypialnia mieści łóżko 160 cm, szafę na wymiar i biurko. Łazienka z wanną, w przedpokoju szafa do sufitu.</p>
+          <p>Zanim umówisz się na oglądanie, przejdź się po mieszkaniu w oknie powyżej. Na telefonie też działa.</p>
+        </section>
+        <dl>
+          <div><dt>Powierzchnia</dt><dd>ok. 60 m²</dd></div>
+          <div><dt>Pokoje</dt><dd>2</dd></div>
+          <div><dt>Wysokość</dt><dd>ok. 2,65 m</dd></div>
+          <div><dt>Balkon</dt><dd>tak, od południa</dd></div>
+        </dl>
+      </div>
+      <p class="note">Wizualizacja marketingowa. Wymiary są orientacyjne i nie zastępują pomiaru powierzchni ani rzutu z dokumentacji.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "apartment-tour-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.ts && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:e2e": "node scripts/e2e.mjs",
+    "import-scan": "python3 scripts/import_scan.py",
+    "demo:rebuild": "python3 scripts/make_demo_export.py .cache/demo-export && python3 scripts/import_scan.py .cache/demo-export --tour demo --force",
+    "shots": "npm run -s build && node scripts/shots.mjs",
+    "deploy:cloudflare": "npm run build && npx wrangler@4 pages deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@sparkjsdev/spark": "^2.5.0",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@playcanvas/splat-transform": "^3.13.1",
+    "@types/three": "^0.186.0",
+    "playwright": "1.66.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "allowScripts": {
+    "webgpu@0.6.2": true
+  }
+}

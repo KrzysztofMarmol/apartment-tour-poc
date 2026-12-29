@@ -1,0 +1,17 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+:root { font: 400 17px/1.55 'Schibsted Grotesk Variable', system-ui, sans-serif; color: #16211d; background: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.sample { margin: 0; padding: 9px 16px; background: #16211d; color: #fff; font-size: 14px; text-align: center; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 16px 56px; }
+h1 { margin: 0; font-size: clamp(27px, 4.4vw, 42px); line-height: 1.1; letter-spacing: -.025em; font-weight: 750; text-wrap: balance; }
+header p { margin: 8px 0 22px; color: #56635d; }
+iframe { display: block; border-radius: 14px; background: #cdd6d2; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; margin-top: 34px; }
+h2 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.01em; }
+section p { max-width: 62ch; margin: 0 0 14px; }
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #dfe5e1; }
+dt { color: #56635d; } dd { margin: 0; font-weight: 650; }
+.note { margin: 34px 0 0; font-size: 14px; color: #56635d; }
+@media (max-width: 760px) { .columns { grid-template-columns: 1fr; gap: 22px; } }

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+.wrangler/
+# Raw captures contain photos of someone's home. Never commit them.
+data/captures-in/
+*.zip
+public/tours/local-*/
